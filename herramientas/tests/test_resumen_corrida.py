@@ -34,6 +34,20 @@ class ResumenCorridaTest(unittest.TestCase):
                 self.run_id, self.rows, self.settings, self.now.replace(day=12),
             )
 
+    def test_drive_recipients_override_the_local_defaults(self):
+        recipients = {"to": ["equipo@example.org", "consultorias@example.org"],
+                      "cc": ["copia@example.org"]}
+        _, message = resumen.build_summary(
+            self.run_id, self.rows, self.settings, self.now, config={"resumen": recipients},
+        )
+        self.assertEqual(message["to"], recipients["to"])
+        self.assertEqual(message["cc"], recipients["cc"])
+        with self.assertRaisesRegex(resumen.VerificationError, "destinatarios"):
+            resumen.build_summary(
+                self.run_id, self.rows, self.settings, self.now,
+                config={"resumen": {"to": [], "cc": []}},
+            )
+
     def test_consolidated_email_sorts_sections_and_escapes_findings(self):
         second = self.row.copy()
         second[:2] = ["C02-2026-12-10_0900_ECT", "Filantropía institucional"]

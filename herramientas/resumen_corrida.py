@@ -49,7 +49,7 @@ def _verified_run(run_id, rows, local_zone, now):
     return row
 
 
-def build_summary(run_ids, rows, settings, now, notes=None):
+def build_summary(run_ids, rows, settings, now, notes=None, *, config=None):
     if not rows or tuple(rows[0][:12]) != ENCABEZADOS:
         raise VerificationError("Corridas: los encabezados no coinciden con el registro oficial.")
     run_ids = [run_ids] if isinstance(run_ids, str) else sorted(run_ids)
@@ -61,10 +61,25 @@ def build_summary(run_ids, rows, settings, now, notes=None):
     if len(dates) != 1:
         raise VerificationError("Corridas: el consolidado requiere una sola fecha de Ecuador.")
     day = date.fromisoformat(dates.pop())
+    recipients = (config or {}).get("resumen", settings["resumen"])
+    if (
+        not isinstance(recipients, dict)
+        or set(recipients) != {"to", "cc"}
+        or not recipients["to"]
+        or any(
+            not isinstance(addresses, list)
+            or any(
+                not isinstance(address, str) or not re.fullmatch(r"[^\s@,;<>]+@[^\s@,;<>]+", address)
+                for address in addresses
+            )
+            for addresses in recipients.values()
+        )
+    ):
+        raise VerificationError("Configuración: los destinatarios del resumen no son válidos.")
     delivery_id = "fedes-resumen-" + hashlib.sha256("|".join(run_ids).encode()).hexdigest()[:32]
     subject = run_ids[0] if len(run_ids) == 1 else f"Corrida consolidada · {day:%d/%m/%Y}"
     return delivery_id, {
-        **settings["resumen"],
+        **recipients,
         "subject": f"Centinelas FEDES · {subject}",
         "labels": [delivery_id],
         **render_summary(reports, day, notes or {}, CORRIDAS_URL),
@@ -109,7 +124,7 @@ def main(argv=None):
         data = json.load(sys.stdin)
         delivery_id, message = build_summary(
             args.corrida, data["corridas"], settings, datetime.now(timezone.utc),
-            data.get("hallazgos"),
+            data.get("hallazgos"), config=data["configuracion"],
         )
         if args.vista_previa or args.html:
             print(message["html"] if args.html else message["text"])

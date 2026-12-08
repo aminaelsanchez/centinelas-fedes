@@ -9,7 +9,7 @@ C01, C02 y C03 consultan `Proyecto Centinelas FEDES → Configuración → agent
 
 ## Resumen ejecutivo de una corrida
 
-Se envía un solo mensaje interno por ID de corrida, tras verificar la fila en la pestaña **Corridas**. El destino y la copia están en [programacion.json](programacion.json). La entrega usa una etiqueta por corrida y una clave de idempotencia de AgentMail. La ventana de entrega es de 24 horas desde la fecha UTC de la fila.
+Se envía un solo mensaje interno por ID de corrida, tras verificar la fila en la pestaña **Corridas**. La configuración de AgentMail en Drive contiene el destino en `resumen.to` y la copia en `resumen.cc`. Para configuraciones anteriores que carecen de `resumen`, el remitente usa los valores de [programacion.json](programacion.json). La entrega usa una etiqueta por corrida y una clave de idempotencia de AgentMail. La ventana de entrega es de 24 horas desde la fecha UTC de la fila.
 
 Desde la raíz del repositorio, pasa a la herramienta por entrada estándar un objeto con `configuracion` (contenido vigente de Drive) y `corridas` (encabezado A1:M1 seguido de la fila única A:M para el ID). El proceso lee `AGENTMAIL_API_KEY` del entorno.
 
