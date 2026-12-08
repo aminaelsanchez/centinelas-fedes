@@ -2,6 +2,10 @@
 
 Centinelas FEDES monitorea convocatorias de financiación para FEDES y registra las fuentes, la criba técnica y las decisiones humanas en Google Sheets.
 
+## Empezar en Codex
+
+En el espacio FEDES, abre **Codex → Chat nuevo → Trabajar en → Cloud** y selecciona el entorno compartido de Centinelas FEDES. El entorno debe tener este repositorio como proyecto de trabajo para que Codex cargue las instrucciones de [AGENTS.md](AGENTS.md) al iniciar. Puedes empezar con «¿Qué encontraron los centinelas en la última corrida?».
+
 ## Primera sesión de trabajo
 
 1. Abre la hoja maestra y entra en Cohorte humana. Si hay casos, empieza por ese grupo. Si la vista está vacía, revisa la última fila de cada centinela en Corridas y su evidencia en Criba Council.
