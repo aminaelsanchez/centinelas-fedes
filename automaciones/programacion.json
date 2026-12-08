@@ -1,0 +1,22 @@
+{
+  "zona_horaria": "America/Guayaquil",
+  "modo": "exact_schedule",
+  "centinelas": {
+    "C01": {
+      "tarea_chatgpt": "Automation_68cf6204cd9481919329098dcaad65e9",
+      "calendario": "C01.vevent.ics"
+    },
+    "C02": {
+      "tarea_chatgpt": "Automation_e94fa7da07d88191a6c36811e1328342",
+      "calendario": "C02.vevent.ics"
+    },
+    "C03": {
+      "tarea_chatgpt": "Automation_b5182051248c819186bb684600f2b0c0",
+      "calendario": "C03.vevent.ics"
+    }
+  },
+  "resumen": {
+    "to": ["anabelregaladoc@gmail.com"],
+    "cc": ["aminael.iv@gmail.com"]
+  }
+}
