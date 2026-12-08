@@ -1,7 +1,7 @@
 """Envía por AgentMail el resumen ejecutivo de una corrida verificada."""
 
 import argparse
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 from .auditar import MASTER_ID, SENTINELS, cell
+from .plantilla_resumen import render_summary
 from .verificar_agentmail import (
     TIMEOUT, VerificationError, _send_message, _verified_connection,
 )
@@ -26,15 +27,14 @@ ENCABEZADOS = (
 RUN_ID = re.compile(r"(C0[123])-\d{4}-\d{2}-\d{2}(?:_\d{4}_ECT|-[A-Z0-9-]+)")
 
 
-def build_summary(run_id, rows, settings, now):
+def _verified_run(run_id, rows, local_zone, now):
     code = RUN_ID.fullmatch(run_id)
-    if not code or not rows or tuple(rows[0][:12]) != ENCABEZADOS:
-        raise VerificationError("Corridas: el identificador o los encabezados no son válidos.")
-    matches = [row for row in rows[1:] if cell(row, 0) == run_id]
+    if not code:
+        raise VerificationError("Corridas: el identificador no es válido.")
+    matches = [row for row in rows if cell(row, 0) == run_id]
     if len(matches) != 1:
         raise VerificationError("Corridas: se requiere una única fila para el ID solicitado.")
     row = matches[0]
-    local_zone = ZoneInfo(settings["zona_horaria"])
     try:
         recorded = datetime.fromisoformat(str(cell(row, 3)).replace("Z", "+00:00"))
         if recorded.utcoffset() != timedelta(0):
@@ -46,23 +46,28 @@ def build_summary(run_id, rows, settings, now):
     day = recorded.astimezone(local_zone).date().isoformat()
     if row[1:3] != [SENTINELS[code[1]], day] or run_id[4:14] != day or not cell(row, 5):
         raise VerificationError("Corridas: el centinela, la fecha o el estado de la fila no coincide.")
-    delivery_id = "fedes-resumen-" + hashlib.sha256(run_id.encode()).hexdigest()[:32]
-    text = "\n".join((
-        f"{row[1]} · {day} (Ecuador)",
-        f"Corrida: {run_id} · {cell(row, 4)}",
-        f"Estado: {cell(row, 5)}",
-        f"Fuentes observadas: {cell(row, 6)} | Oportunidades: {cell(row, 7)} | Cambios: {cell(row, 8)}",
-        f"Alertas: {cell(row, 11) or 'Sin registro'}",
-        "",
-        f"Hallazgos e incidencias: {cell(row, 10) or 'Sin incidencias registradas.'}",
-        "",
-        f"Registro oficial: {CORRIDAS_URL}",
-    ))
+    return row
+
+
+def build_summary(run_ids, rows, settings, now, notes=None):
+    if not rows or tuple(rows[0][:12]) != ENCABEZADOS:
+        raise VerificationError("Corridas: los encabezados no coinciden con el registro oficial.")
+    run_ids = [run_ids] if isinstance(run_ids, str) else sorted(run_ids)
+    if not run_ids or len({run_id[:3] for run_id in run_ids}) != len(run_ids):
+        raise VerificationError("Corridas: indica un ID por centinela.")
+    local_zone = ZoneInfo(settings["zona_horaria"])
+    reports = [_verified_run(run_id, rows[1:], local_zone, now) for run_id in run_ids]
+    dates = {row[2] for row in reports}
+    if len(dates) != 1:
+        raise VerificationError("Corridas: el consolidado requiere una sola fecha de Ecuador.")
+    day = date.fromisoformat(dates.pop())
+    delivery_id = "fedes-resumen-" + hashlib.sha256("|".join(run_ids).encode()).hexdigest()[:32]
+    subject = run_ids[0] if len(run_ids) == 1 else f"Corrida consolidada · {day:%d/%m/%Y}"
     return delivery_id, {
         **settings["resumen"],
-        "subject": f"Centinelas FEDES · Resumen de {run_id}",
-        "text": text,
+        "subject": f"Centinelas FEDES · {subject}",
         "labels": [delivery_id],
+        **render_summary(reports, day, notes or {}, CORRIDAS_URL),
     }
 
 
@@ -92,8 +97,10 @@ def send_summary(config, delivery_id, message):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("corrida", help="ID exacto de la fila verificada en Corridas")
-    parser.add_argument("--vista-previa", action="store_true")
+    parser.add_argument("corrida", nargs="+", help="Uno o varios ID exactos verificados en Corridas")
+    preview = parser.add_mutually_exclusive_group()
+    preview.add_argument("--vista-previa", action="store_true")
+    preview.add_argument("--html", action="store_true", help="imprime la vista previa HTML")
     args = parser.parse_args(argv)
     try:
         settings = json.loads(PROGRAMACION.read_text(encoding="utf-8"))
@@ -102,9 +109,10 @@ def main(argv=None):
         data = json.load(sys.stdin)
         delivery_id, message = build_summary(
             args.corrida, data["corridas"], settings, datetime.now(timezone.utc),
+            data.get("hallazgos"),
         )
-        if args.vista_previa:
-            print(message["text"])
+        if args.vista_previa or args.html:
+            print(message["html"] if args.html else message["text"])
         elif send_summary(data["configuracion"], delivery_id, message):
             print("AgentMail aceptó el resumen.")
         else:

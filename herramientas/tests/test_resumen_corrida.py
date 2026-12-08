@@ -34,6 +34,26 @@ class ResumenCorridaTest(unittest.TestCase):
                 self.run_id, self.rows, self.settings, self.now.replace(day=12),
             )
 
+    def test_consolidated_email_sorts_sections_and_escapes_findings(self):
+        second = self.row.copy()
+        second[:2] = ["C02-2026-12-10_0900_ECT", "Filantropía institucional"]
+        ids = [second[0], self.run_id]
+        rows = [*self.rows, second]
+        notes = {self.run_id: [
+            {"titulo": "A < B", "detalle": "Se confirma & verifica.", "fuente": "javascript:alert(1)"},
+        ]}
+        label, message = resumen.build_summary(ids, rows, self.settings, self.now, notes)
+        retry_label, retry = resumen.build_summary(ids[::-1], rows, self.settings, self.now, notes)
+        self.assertEqual((label, message), (retry_label, retry))
+        self.assertLess(message["html"].index("Cooperación internacional"),
+                        message["html"].index("Filantropía institucional"))
+        self.assertIn("A &lt; B", message["html"])
+        self.assertIn("Se confirma &amp; verifica.", message["html"])
+        self.assertNotIn("javascript:", message["html"])
+        self.assertIn('src="cid:fedes-utpl"', message["html"])
+        self.assertEqual(message["attachments"][0]["content_id"], "fedes-utpl")
+        self.assertEqual(message["attachments"][0]["content_disposition"], "inline")
+
     def test_delivery_uses_same_label_and_idempotency_key_and_skips_sent_mail(self):
         label, message = resumen.build_summary(self.run_id, self.rows, self.settings, self.now)
         url = "https://api.agentmail.to/v0/inboxes/inbox"

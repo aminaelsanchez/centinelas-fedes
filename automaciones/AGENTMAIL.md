@@ -20,6 +20,16 @@ python -m herramientas.resumen_corrida C01-AAAA-MM-DD_0900_ECT
 
 La vista previa muestra el texto con los datos ya leídos y funciona sin contactar AgentMail. El ejecutor programado necesita el repositorio, las dependencias de Python, el conector Google Drive, salida HTTPS a AgentMail y la variable secreta. Registra en el resultado de la tarea cualquier bloqueo de entrega.
 
+El resumen incluye HTML con el logo de FEDES UTPL como imagen adjunta en línea y una versión de texto. Las [plantillas](../herramientas/plantillas/) usan el logotipo del [sitio oficial de FEDES](https://www.fedes.ec/).
+
+Para una corrida manual coordinada, pasa los tres identificadores al mismo comando para producir un solo correo con un apartado por centinela. Todos deben corresponder a la misma fecha en Ecuador y estar registrados una sola vez. Se puede incluir en la entrada un objeto `hallazgos` con una lista por ID de corrida. Cada hallazgo admite `titulo`, `detalle` y un enlace HTTPS opcional en `fuente`. En ausencia de esa lista, el correo toma los hallazgos de la columna Incidencias.
+
+```bash
+python -m herramientas.resumen_corrida C01-AAAA-MM-DD-MANUAL C02-AAAA-MM-DD-MANUAL C03-AAAA-MM-DD-MANUAL --html
+```
+
+La opción `--html` imprime únicamente la vista previa. Quita esa opción para un envío autorizado.
+
 ## Verificación técnica desde la terminal
 
 La utilidad local usa la API oficial de Google Drive con credenciales predeterminadas de aplicación (ADC). La identidad institucional debe tener lectura del archivo. Ejecuta desde la raíz del repositorio con el entorno virtual activo. La invocación sin argumentos verifica el buzón mediante GET.

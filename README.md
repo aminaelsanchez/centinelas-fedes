@@ -54,7 +54,7 @@ Designen responsable del servicio, revisor por expediente, validador de propuest
 
 Las tres tareas de ChatGPT se ejecutan los **lunes y jueves a las 09:00 de Ecuador continental** (`America/Guayaquil`), con horario exacto. [Configuración versionada](automaciones/programacion.json)
 
-Cada corrida registrada genera un resumen ejecutivo para el equipo por AgentMail, incluso cuando no hay oportunidades nuevas. La tarea coteja la fila única en **Corridas**. El remitente reutiliza el ID de corrida para impedir envíos repetidos. Consulta los destinatarios y el calendario en la configuración versionada.
+Cada corrida registrada genera un resumen ejecutivo HTML para el equipo por AgentMail, incluso cuando no hay oportunidades nuevas. El correo incluye el logotipo de FEDES UTPL y un apartado por centinela incluido. Las corridas manuales coordinadas pueden enviarse juntas en un solo correo. Entre los datos del resumen están los hallazgos, las alertas y las fuentes que sustentan la próxima acción. La tarea coteja la fila única en **Corridas** y el remitente deduplica por ID. [Plantilla y uso](automaciones/AGENTMAIL.md)
 
 Usa las tres tareas existentes para aplicar cambios de horario o de instrucciones. Si transfieres la ejecución, coordina el relevo antes de habilitar otro programador. [Operación de los centinelas](automaciones/README.md)
 
