@@ -48,7 +48,7 @@ C04 Coincidencias POST · compara propuestas anteriores de FEDES con convocatori
 
 ## Antes de operar con el equipo
 
-Designen responsable del servicio, revisor por expediente, validador de propuestas y custodio de documentos. Confirmen con sus cuentas el acceso a la hoja, la carpeta de propuestas y las fuentes institucionales. Tres tareas existentes se verificaron activas. El equipo puede empezar la revisión en la hoja oficial y coordinar con su titular cualquier transferencia futura de la ejecución.
+Designen responsable del servicio, revisor por expediente, validador de propuestas y custodio de documentos. Confirmen con sus cuentas el acceso a la hoja, la carpeta de propuestas y las fuentes institucionales. El equipo puede empezar la revisión en la hoja oficial y coordinar con el titular de cada tarea cualquier transferencia futura de la ejecución.
 
 [Manual operativo y transferencia](https://docs.google.com/document/d/1J1DFqrC3h0Y_yzM48KvVXv_BS0A8Gc5x9KBFT-PR-tE/edit?usp=drivesdk)
 

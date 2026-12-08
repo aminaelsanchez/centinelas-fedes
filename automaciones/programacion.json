@@ -13,6 +13,10 @@
     "C03": {
       "tarea_chatgpt": "Automation_b5182051248c819186bb684600f2b0c0",
       "calendario": "C03.vevent.ics"
+    },
+    "C04": {
+      "tarea_chatgpt": "Automation_881c73021d3c8191a2b7b3bd7a188120",
+      "calendario": "C04.vevent.ics"
     }
   },
   "resumen": {
