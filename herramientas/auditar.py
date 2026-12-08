@@ -14,6 +14,7 @@ SENTINELS = {
     "C01": "Cooperación internacional",
     "C02": "Filantropía institucional",
     "C03": "Investigación e innovación",
+    "C04": "Coincidencias POST",
 }
 TABLES = {
     "Corridas": ("M", "ID de corrida"),
@@ -22,7 +23,7 @@ TABLES = {
     "Oportunidades": ("W", "ID de fila"),
 }
 PASS = "Pasa a revisión humana"
-CURRENT_KEY = re.compile(r"^(C0[123])-\d{4}-\d{2}-\d{2}_\d{4}_ECT$")
+CURRENT_KEY = re.compile(r"^(C0[1-4])-\d{4}-\d{2}-\d{2}_\d{4}_ECT$")
 
 
 def cell(row, index):

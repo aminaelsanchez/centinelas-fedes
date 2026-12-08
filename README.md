@@ -22,7 +22,7 @@ En el espacio FEDES, abre **Codex → Chat nuevo → Trabajar en → Cloud** y s
 
 [Propuestas y aprobación final](https://docs.google.com/spreadsheets/d/1Eb1WLDU5yVtQc_9HqaDGpaGDg4OUVBzzrxuNKgUjvss/edit#gid=1101853048)
 
-## Qué cubren los tres centinelas
+## Qué cubren los centinelas
 
 C01 Cooperación internacional · convocatorias de cooperación, subvenciones y contrataciones institucionales; distingue postulación directa de participación como socio o prestador.
 
@@ -30,11 +30,15 @@ C02 Filantropía institucional · fundaciones, filantropía comunitaria y progra
 
 C03 Investigación e innovación · financiación de investigación e innovación aplicada; verifica madurez, consorcio, papel institucional y tramos de elegibilidad.
 
+C04 Coincidencias POST · compara propuestas anteriores de FEDES con convocatorias abiertas y documenta qué se puede adaptar y qué falta acreditar. [Instrucciones de C04](automaciones/C04.md)
+
 ## Dónde consultar evidencia
 
 [Vigilancia · fuentes fijas y régimen de revisión](https://docs.google.com/spreadsheets/d/1Eb1WLDU5yVtQc_9HqaDGpaGDg4OUVBzzrxuNKgUjvss/edit#gid=2081671847)
 
 [Corridas · historial de ejecución](https://docs.google.com/spreadsheets/d/1Eb1WLDU5yVtQc_9HqaDGpaGDg4OUVBzzrxuNKgUjvss/edit#gid=1171561468)
+
+[Coincidencias POST · propuestas anteriores y convocatorias relacionadas](https://docs.google.com/spreadsheets/d/1Eb1WLDU5yVtQc_9HqaDGpaGDg4OUVBzzrxuNKgUjvss/edit#gid=1635739044)
 
 [Oportunidades · columna W con justificación FEDES](https://docs.google.com/spreadsheets/d/1Eb1WLDU5yVtQc_9HqaDGpaGDg4OUVBzzrxuNKgUjvss/edit#gid=1493742986)
 
@@ -56,11 +60,11 @@ Designen responsable del servicio, revisor por expediente, validador de propuest
 
 ## Programación y avisos
 
-Las tres tareas de ChatGPT se ejecutan **de lunes a viernes a las 09:00 de Ecuador continental** (`America/Guayaquil`), con horario exacto. [Configuración versionada](automaciones/programacion.json)
+Las tareas de ChatGPT se ejecutan **de lunes a viernes a las 09:00 de Ecuador continental** (`America/Guayaquil`), con horario exacto. [Configuración versionada](automaciones/programacion.json)
 
-Cada corrida registrada genera un resumen ejecutivo HTML para el equipo por AgentMail, incluso cuando no hay oportunidades nuevas. El correo incluye el logotipo de FEDES UTPL y un apartado por centinela incluido. Las corridas manuales coordinadas pueden enviarse juntas en un solo correo. Entre los datos del resumen están los hallazgos, las alertas y las fuentes que sustentan la próxima acción. La tarea coteja la fila única en **Corridas** y el remitente deduplica por ID. [Plantilla y uso](automaciones/AGENTMAIL.md)
+Las corridas de C01, C02 y C03 generan un resumen ejecutivo HTML para el equipo por AgentMail, incluso cuando no hay oportunidades nuevas. El correo incluye el logotipo de FEDES UTPL y un apartado por centinela incluido. Las corridas manuales coordinadas pueden enviarse juntas en un solo correo. Entre los datos del resumen están los hallazgos, las alertas y las fuentes que sustentan la próxima acción. La tarea coteja la fila única en **Corridas** y el remitente deduplica por ID. C04 publica sus hallazgos en el resultado de su tarea de ChatGPT y en la hoja maestra. [Plantilla y uso](automaciones/AGENTMAIL.md)
 
-Usa las tres tareas existentes para aplicar cambios de horario o de instrucciones. Si transfieres la ejecución, coordina el relevo antes de habilitar otro programador. [Operación de los centinelas](automaciones/README.md)
+Usa las tareas existentes para aplicar cambios de horario o de instrucciones. Si transfieres la ejecución, coordina el relevo antes de habilitar otro programador. [Operación de los centinelas](automaciones/README.md)
 
 ## Desarrollo y pruebas
 

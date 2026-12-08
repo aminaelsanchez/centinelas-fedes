@@ -10,7 +10,7 @@ Centinelas FEDES vigila convocatorias de financiación para FEDES, documenta la 
 
 ## Operación
 
-- Antes de ejecutar una corrida, consulta las instrucciones de [C01 Cooperación internacional](automaciones/C01.md), [C02 Filantropía institucional](automaciones/C02.md) o [C03 Investigación e innovación](automaciones/C03.md), según corresponda. [programacion.json](automaciones/programacion.json) identifica las tareas existentes y remite a sus calendarios. Actualiza esas tareas al cambiar su programación y verifica la unicidad de la corrida en Sheets.
+- Antes de ejecutar una corrida, consulta las instrucciones de [C01 Cooperación internacional](automaciones/C01.md), [C02 Filantropía institucional](automaciones/C02.md), [C03 Investigación e innovación](automaciones/C03.md) o [C04 Coincidencias POST](automaciones/C04.md), según corresponda. [programacion.json](automaciones/programacion.json) identifica las tareas existentes y remite a sus calendarios. Actualiza esas tareas al cambiar su programación y verifica la unicidad de la corrida en Sheets.
 - Una consulta sobre el estado se atiende con lecturas de las fuentes. Una solicitud de ejecución se registra según el manual y las instrucciones del centinela. Preserva los campos de revisión humana. Toda postulación o comunicación con financiadores requiere la acción autorizada de FEDES.
 - Para el resumen interno de una corrida registrada, sigue [el flujo de AgentMail](automaciones/AGENTMAIL.md). Usa los destinatarios aprobados en la configuración y la variable de entorno `AGENTMAIL_API_KEY` para autenticarte. Mantén el valor de la clave fuera del chat, el repositorio y las salidas.
 

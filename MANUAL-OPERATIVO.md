@@ -6,7 +6,9 @@ Centinelas FEDES · Versión 1.0 · 8 de diciembre de 2026
 
 El operador revisa fuentes y registra criba. El revisor designado por FEDES aporta acreditación y acuerdo de preparación. El aprobador final valida la versión de propuesta. El custodio verifica permisos, acceso a actas, credenciales y continuidad del servicio. Los roles pueden recaer en las mismas personas según decida FEDES.
 
-Las tres tareas verificadas están activas de lunes a viernes a las 09:00 de Ecuador continental (America/Guayaquil), con horario exacto. El lunes añade Complementaria y búsqueda delimitada en español e inglés. En toda corrida se revisa Núcleo. Exploratoria exige evidencia de encaje. CEDIA forma parte del Núcleo de C03.
+Las tareas de Centinelas operan de lunes a viernes a las 09:00 de Ecuador continental (America/Guayaquil), con horario exacto. Para C01, C02 y C03, el lunes añade Complementaria y búsqueda delimitada en español e inglés. En cada corrida de esos tres centinelas se revisa Núcleo. Exploratoria exige evidencia de encaje. CEDIA forma parte del Núcleo de C03.
+
+C04 documenta antecedentes que podrían adaptarse a convocatorias abiertas. Sus hallazgos se registran en [Coincidencias POST](https://docs.google.com/spreadsheets/d/1Eb1WLDU5yVtQc_9HqaDGpaGDg4OUVBzzrxuNKgUjvss/edit#gid=1635739044), con el documento histórico, las bases vigentes y las brechas a verificar. Una coincidencia queda sujeta al flujo de criba y aprobación de FEDES. [Instrucciones de C04](automaciones/C04.md)
 
 [Vigilancia y criterios por fuente](https://docs.google.com/spreadsheets/d/1Eb1WLDU5yVtQc_9HqaDGpaGDg4OUVBzzrxuNKgUjvss/edit#gid=2081671847)
 
