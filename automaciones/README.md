@@ -1,6 +1,6 @@
 # Transferencia de automaciones
 
-Configuración verificada el 8 de diciembre de 2026 en la cuenta titular de las tareas actuales. Las tres tareas existentes están en horario exacto, los lunes y jueves a las 09:00, America/Guayaquil. Los archivos VEVENT conservan la recurrencia y el DTSTART histórico. [Programación versionada con IDs de las tareas](programacion.json)
+Configuración verificada el 8 de diciembre de 2026 en la cuenta titular de las tareas actuales. Las tres tareas existentes están en horario exacto, de lunes a viernes a las 09:00, America/Guayaquil. Los archivos VEVENT registran la recurrencia vigente desde el 9 de diciembre de 2026. [Programación versionada con IDs de las tareas](programacion.json)
 
 | Archivo | Centinela | Última corrida verificada en el registro |
 | --- | --- | --- |
