@@ -24,7 +24,7 @@ ENCABEZADOS = (
     "ID de corrida", "Centinela", "Fecha Ecuador", "Fecha UTC", "Tipo", "Estado",
     "Fuentes observadas", "Oportunidades", "Cambios", "Comparación", "Incidencias", "Alerta",
 )
-RUN_ID = re.compile(r"(C0[123])-\d{4}-\d{2}-\d{2}(?:_\d{4}_ECT|-[A-Z0-9-]+)")
+RUN_ID = re.compile(r"(C0[1-4])-\d{4}-\d{2}-\d{2}(?:_\d{4}_ECT|-[A-Z0-9-]+)")
 
 
 def _verified_run(run_id, rows, local_zone, now):
